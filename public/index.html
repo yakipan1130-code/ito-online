@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ito mini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>ito mini</h1>
+      <p class="sub">1〜100を言わずに、みんなで順番をそろえよう</p>
+
+      <div id="home">
+        <input id="nameInput" maxlength="20" placeholder="なまえ" />
+        <button id="createBtn">部屋をつくる</button>
+
+        <div class="divider">または</div>
+
+        <input id="codeInput" maxlength="4" placeholder="部屋コード" />
+        <button id="joinBtn" class="secondary">参加する</button>
+      </div>
+
+      <div id="game" class="hidden">
+        <div class="roomline">
+          <span>ROOM</span>
+          <strong id="roomCode"></strong>
+        </div>
+
+        <div id="lobbyPanel" class="panel hidden">
+          <h2>参加者 <span id="playerCount" class="playerCount"></span></h2>
+          <div id="playerList"></div>
+
+          <div id="themeSetup">
+            <h2 class="setupTitle">今回のお題</h2>
+            <input id="themeInput" maxlength="80" placeholder="例：人気の食べ物" />
+            <button id="randomThemeBtn" class="secondary">お題をランダムで入れる</button>
+          </div>
+
+          <button id="startBtn">このお題でゲーム開始</button>
+          <p id="hostWaiting" class="hint hidden">ホストがお題を決めて開始するのを待っています</p>
+        </div>
+
+        <div id="answerPanel" class="panel hidden">
+          <div class="theme-label">お題</div>
+          <h2 id="themeText"></h2>
+
+          <button id="numberBtn" class="numberBtn">自分の数字を見る</button>
+          <div id="numberBox" class="numberBox hidden"></div>
+
+          <input id="answerInput" maxlength="40" placeholder="数字に合う回答を入力" />
+          <button id="answerBtn">回答を保存</button>
+          <button id="publishAnswerBtn" class="secondary">自分の回答を公開！</button>
+
+          <div id="publishedAnswers" class="publishedAnswers"></div>
+          <div id="answerStatus" class="status"></div>
+        </div>
+
+        <div id="sortPanel" class="panel hidden">
+          <div class="theme-label">お題</div>
+          <h2 id="sortTheme"></h2>
+          <p class="hint">小さいと思う順に並べよう</p>
+
+          <div id="sortList" class="sortList"></div>
+
+          <p id="sortHint" class="hint"></p>
+          <button id="revealBtn">この順番で公開スタート</button>
+        </div>
+
+        <div id="revealPanel" class="panel hidden">
+          <div class="theme-label">お題</div>
+          <h2 id="revealTheme"></h2>
+          <p class="hint">上から順番に、本人が自分の数字を公開します</p>
+          <div id="revealList"></div>
+          <button id="revealMineBtn" class="hidden">自分の数字を公開！</button>
+          <p id="revealWaiting" class="hint"></p>
+        </div>
+
+        <div id="resultPanel" class="panel hidden">
+          <div class="theme-label">結果</div>
+          <h2 id="resultTheme"></h2>
+          <div id="resultList"></div>
+          <button id="againBtn">もう一回</button>
+          <p id="againHint" class="hint hidden">ホストが次のゲームを始めるのを待っています</p>
+        </div>
+      </div>
+
+      <div id="message" class="message"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
